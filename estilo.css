@@ -1,0 +1,272 @@
+/* ==========================================================================
+   Ajustes Gerais e Reset Com Foco em Contraste Elevado
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f8fafc; /* Fundo muito claro e confortável */
+    color: #1a202c;            /* Cinza quase preto para contraste AAA sobre o fundo claro */
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* Atalho de Teclado Invisível que Surge ao usar 'Tab' (WCAG 2.4.1) */
+.pular-conteudo {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    background-color: #ecc94b;
+    color: #000000;
+    padding: 12px;
+    font-weight: bold;
+    z-index: 999;
+    text-decoration: none;
+    border-radius: 4px;
+    border: 2px solid #000;
+}
+.pular-conteudo:focus {
+    top: 10px;
+}
+
+/* Indicador de Foco Acessível e Visível em Teclados (WCAG 2.4.7) */
+*:focus-visible {
+    outline: 4px solid #1d4ed8;
+    outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Cabeçalho e Imagem do Topo
+   ========================================================================== */
+.cabecalho-principal {
+    max-width: 1100px;
+    margin: 30px auto;
+    text-align: center;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+}
+
+.cabecalho-principal h1 {
+    font-size: 2.2rem;
+    color: #0f172a; /* Azul marinho muito escuro */
+    margin-bottom: 8px;
+}
+
+.subtitulo-principal {
+    font-size: 1.3rem;
+    color: #115e59; /* Verde azulado escuro (Passa no critério AA para subtextos grandes) */
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.descricao-principal {
+    color: #334155; /* Contraste estável com o fundo branco */
+    font-size: 1.05rem;
+}
+
+.imagem-topo {
+    max-width: 100%;
+    height: auto;
+    margin-top: 25px;
+    border-radius: 8px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ==========================================================================
+   Banner com Ajustes de Cores para Legibilidade
+   ========================================================================== */
+.banner-destaque {
+    max-width: 1100px;
+    margin: 0 auto 40px auto;
+    /* Fundo escurecido em azul royal profundo para garantir contraste do texto branco */
+    background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
+    color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+}
+
+.banner-tag {
+    background-color: #fef08a; /* Amarelo visível */
+    color: #000000;            /* Texto PRETO puro obrigatório sobre o fundo amarelo */
+    padding: 4px 12px;
+    font-weight: bold;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.banner-titulo {
+    margin: 20px 0 10px 0;
+    font-size: 1.8rem;
+}
+
+.banner-texto {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    color: #f1f5f9; /* Contraste super claro sobre o azul escuro */
+}
+
+.banner-botao {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #1e40af; /* Texto azul escuro no botão claro */
+    padding: 12px 28px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    border: 2px solid #ffffff;
+}
+
+/* ==========================================================================
+   Layout Dinâmico Baseado em FLEXBOX
+   ========================================================================== */
+.feed-artigos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Estrutura base de todos os blocos */
+.artigo {
+    background-color: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #94a3b8; /* Borda bem visível para isolar o bloco */
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+/* Flexbox: Bloco Destaque ocupa 100% da largura horizontal */
+.artigo-destaque {
+    flex: 1 1 100%;
+    border-left: 6px solid #1e40af;
+}
+
+/* Flexbox: Blocos normais dividem a linha por 3 igualmente */
+.artigo:not(.artigo-destaque) {
+    flex: 1 1 calc(33.333% - 20px);
+    min-width: 290px; /* Garante quebra automática em telas pequenas de celular */
+}
+
+/* ==========================================================================
+   Configuração dos Elementos Expandíveis (Details / Summary)
+   ========================================================================== */
+.artigo-retratil summary::-webkit-details-marker {
+    display: none; /* Oculta a setinha padrão do navegador */
+}
+
+.artigo-topo-click {
+    list-style: none;
+    padding: 25px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+}
+
+.artigo-topo-click:hover {
+    background-color: #f1f5f9;
+}
+
+.artigo-categoria {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #1e3a8a; /* Azul escuro acessível */
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.artigo h3 {
+    color: #0f172a;
+    font-size: 1.3rem;
+}
+
+/* Sinalizador Visual de Abrir/Fechar (+ e -) */
+.status-icone {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+.status-icone::before,
+.status-icone::after {
+    content: "";
+    position: absolute;
+    background-color: #1e40af;
+    transition: transform 0.2s ease-out;
+}
+.status-icone::before {
+    top: 7px;
+    left: 0;
+    width: 16px;
+    height: 2px;
+}
+.status-icone::after {
+    top: 0;
+    left: 7px;
+    width: 2px;
+    height: 16px;
+}
+.artigo-retratil[open] .status-icone::after {
+    transform: rotate(90deg);
+    opacity: 0;
+}
+
+/* Gaveta interna que expande ao acionar */
+.artigo-conteudo-oculto {
+    padding: 0 25px 25px 25px;
+    border-top: 1px dashed #cbd5e1;
+    background-color: #fafafa;
+}
+
+.artigo-conteudo-oculto p {
+    color: #334155;
+    font-size: 1rem;
+    margin: 15px 0;
+}
+
+/* Links em azul escuro nítido e sublinhados (WCAG 1.4.1) */
+.artigo-link {
+    color: #1d4ed8; 
+    text-decoration: underline;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* ==========================================================================
+   Rodapé e Utilitários de Acessibilidade
+   ========================================================================== */
+.rodape-blog {
+    max-width: 1100px;
+    margin: 60px auto 20px auto;
+    text-align: center;
+    color: #475569;
+    font-size: 0.95rem;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 25px;
+}
+
+/* Oculta textos apenas visualmente, mantendo a leitura por voz (Screen Readers) */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
